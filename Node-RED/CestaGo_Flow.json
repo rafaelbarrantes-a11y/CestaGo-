@@ -1,0 +1,960 @@
+[
+    {
+        "id": "b44b4873f9c65166",
+        "type": "tab",
+        "label": "CestaGo - Proyecto Final IoT",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "d184a75b747dd6d6",
+        "type": "mqtt-broker",
+        "name": "MQTT AWS ",
+        "broker": "127.0.0.1",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "350104c4357fa6ba",
+        "type": "MySQLdatabase",
+        "name": "MariaDB CestaGo",
+        "host": "127.0.0.1",
+        "port": "3306",
+        "db": "cestago",
+        "tz": "",
+        "charset": "UTF8MB4"
+    },
+    {
+        "id": "0fa717702482c766",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "9e0207518d95eb01",
+        "type": "ui-theme",
+        "name": "Tema CestaGo",
+        "colors": {
+            "surface": "#0f172a",
+            "primary": "#16a34a",
+            "bgPage": "#f1f5f9",
+            "groupBg": "#ffffff",
+            "groupOutline": "#e2e8f0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "16px",
+            "groupBorderRadius": "12px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "334e4f6c60f9bb3b",
+        "type": "ui-page",
+        "name": "CestaGo",
+        "ui": "0fa717702482c766",
+        "path": "/compra",
+        "icon": "shopping_cart",
+        "layout": "grid",
+        "theme": "9e0207518d95eb01",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "8fbc82edc8da3bc4",
+        "type": "ui-group",
+        "name": "Resumen de compra",
+        "page": "334e4f6c60f9bb3b",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "d1147a378bfaf708",
+        "type": "inject",
+        "z": "b44b4873f9c65166",
+        "name": "Probar MariaDB CestaGo",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SELECT * FROM carritos;",
+        "payload": "",
+        "payloadType": "date",
+        "x": 310,
+        "y": 220,
+        "wires": [
+            [
+                "e88418ed6bd77852"
+            ]
+        ]
+    },
+    {
+        "id": "e88418ed6bd77852",
+        "type": "mysql",
+        "z": "b44b4873f9c65166",
+        "mydb": "350104c4357fa6ba",
+        "name": "MariaDB CestaGo",
+        "x": 550,
+        "y": 220,
+        "wires": [
+            [
+                "1b65242e8aaa3ae2"
+            ]
+        ]
+    },
+    {
+        "id": "1b65242e8aaa3ae2",
+        "type": "debug",
+        "z": "b44b4873f9c65166",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "c7a4ba74f6693cef",
+        "type": "mqtt in",
+        "z": "b44b4873f9c65166",
+        "name": "Recibir RFID CestaGo",
+        "topic": "cestago/rfid",
+        "qos": "1",
+        "datatype": "utf8",
+        "broker": "d184a75b747dd6d6",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 340,
+        "y": 360,
+        "wires": [
+            [
+                "20c99129e8a42d48",
+                "ec718cbe4ec5d3f6",
+                "e103a87d061cbadc"
+            ]
+        ]
+    },
+    {
+        "id": "20c99129e8a42d48",
+        "type": "debug",
+        "z": "b44b4873f9c65166",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "ec718cbe4ec5d3f6",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Buscar producto RFID",
+        "func": "let uid = String(msg.payload).trim().toUpperCase();\n\nmsg.topic = \"SELECT * FROM productos WHERE uid_rfid = ? AND activo = 1\";\n\nmsg.payload = [uid];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 440,
+        "wires": [
+            [
+                "3be24fa31e70418b"
+            ]
+        ]
+    },
+    {
+        "id": "3be24fa31e70418b",
+        "type": "mysql",
+        "z": "b44b4873f9c65166",
+        "mydb": "350104c4357fa6ba",
+        "name": "Consultar producto CestaGo",
+        "x": 700,
+        "y": 440,
+        "wires": [
+            [
+                "e316100b1ccf1396"
+            ]
+        ]
+    },
+    {
+        "id": "e316100b1ccf1396",
+        "type": "debug",
+        "z": "b44b4873f9c65166",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 920,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "e103a87d061cbadc",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Registrar producto en compra",
+        "func": "let uid = String(msg.payload).trim().toUpperCase();\n\nmsg.topic = \"CALL registrar_producto_rfid(?, ?)\";\n\nmsg.payload = [1, uid];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 540,
+        "wires": [
+            [
+                "e1553ec1e7c80bb1"
+            ]
+        ]
+    },
+    {
+        "id": "e1553ec1e7c80bb1",
+        "type": "mysql",
+        "z": "b44b4873f9c65166",
+        "mydb": "350104c4357fa6ba",
+        "name": "MariaDB - Registrar compra",
+        "x": 820,
+        "y": 540,
+        "wires": [
+            [
+                "dbe165772fa0cd03",
+                "38b54edd572eac3c"
+            ]
+        ]
+    },
+    {
+        "id": "dbe165772fa0cd03",
+        "type": "debug",
+        "z": "b44b4873f9c65166",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1060,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "38b54edd572eac3c",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Evaluar presupuesto y LED",
+        "func": "let compra = msg.payload[0][0];\n\nlet porcentaje = Math.round((compra.total / compra.presupuesto) * 10000) / 100;\n\nlet led;\n\nif (porcentaje >= 100) {\n    led = \"RED\";\n} else if (porcentaje >= 80) {\n    led = \"YELLOW\";\n} else {\n    led = \"GREEN\";\n}\n\nmsg.payload = {\n    id_compra: compra.id_compra,\n    producto: compra.producto,\n    precio: compra.precio,\n    presupuesto: compra.presupuesto,\n    total: compra.total,\n    restante: compra.restante,\n    porcentaje: porcentaje,\n    led: led\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 640,
+        "wires": [
+            [
+                "62aebf170d5db949",
+                "584fc671245c343d",
+                "da4d9bb560980ae0",
+                "3e6ea1ead6eb9203",
+                "3ccfe11700182998",
+                "b848ef734816bd93"
+            ]
+        ]
+    },
+    {
+        "id": "62aebf170d5db949",
+        "type": "debug",
+        "z": "b44b4873f9c65166",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "584fc671245c343d",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Preparar comando LED",
+        "func": "msg.topic = \"cestago/led\";\n\nmsg.payload = msg.payload.led;\n\nmsg.qos = 1;\n\nmsg.retain = false;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 720,
+        "wires": [
+            [
+                "3922e63f7305b0d1"
+            ]
+        ]
+    },
+    {
+        "id": "3922e63f7305b0d1",
+        "type": "mqtt out",
+        "z": "b44b4873f9c65166",
+        "name": "Enviar comando LED",
+        "topic": "cestago/led",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d184a75b747dd6d6",
+        "x": 800,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "da4d9bb560980ae0",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Preparar comando buzzer",
+        "func": "msg.topic = \"cestago/buzzer\";\nmsg.payload = \"OK\";\nmsg.qos = 1;\nmsg.retain = false;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 820,
+        "wires": [
+            [
+                "acc4d83176c4d7c7"
+            ]
+        ]
+    },
+    {
+        "id": "acc4d83176c4d7c7",
+        "type": "mqtt out",
+        "z": "b44b4873f9c65166",
+        "name": "Enviar comando buzzer",
+        "topic": "cestago/buzzer",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "d184a75b747dd6d6",
+        "x": 930,
+        "y": 820,
+        "wires": []
+    },
+    {
+        "id": "3e6ea1ead6eb9203",
+        "type": "ui-text",
+        "z": "b44b4873f9c65166",
+        "group": "8fbc82edc8da3bc4",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Mostrar último producto",
+        "label": "Último producto registrado",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.producto",
+        "valueType": "msg",
+        "x": 750,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "3ccfe11700182998",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Consultar productos de la compra",
+        "func": "let idCompra = Number(msg.payload.id_compra);\n\nif (!Number.isInteger(idCompra) || idCompra < 1) {\n    node.warn(\"Compra no valida\");\n    return null;\n}\n\nmsg.topic = `\n    SELECT\n        d.id_compra AS id_compra,\n        p.id_producto AS id_producto,\n        p.nombre AS Producto,\n        SUM(d.cantidad) AS Cantidad,\n        d.precio_unitario AS Precio,\n        SUM(d.subtotal) AS Subtotal\n    FROM detalle_compras d\n    INNER JOIN productos p\n        ON d.id_producto = p.id_producto\n    WHERE d.id_compra = ?\n    GROUP BY d.id_compra, p.id_producto,\n             p.nombre, d.precio_unitario\n    ORDER BY p.nombre\n`;\n\nmsg.payload = [idCompra];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1060,
+        "y": 1200,
+        "wires": [
+            [
+                "3109f7b74b65a9f9"
+            ]
+        ]
+    },
+    {
+        "id": "3109f7b74b65a9f9",
+        "type": "mysql",
+        "z": "b44b4873f9c65166",
+        "mydb": "350104c4357fa6ba",
+        "name": "Obtener productos del carrito",
+        "x": 1360,
+        "y": 1200,
+        "wires": [
+            [
+                "c8c62bb35714e218"
+            ]
+        ]
+    },
+    {
+        "id": "366806fd4b4d4dbe",
+        "type": "ui-number-input",
+        "z": "b44b4873f9c65166",
+        "group": "8fbc82edc8da3bc4",
+        "name": "Ingresar presupuesto",
+        "label": "Ingresa tu presupuesto (S/)",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "min": "1",
+        "max": "10000",
+        "step": "0.50",
+        "tooltip": "Escribe cuánto deseas gastar",
+        "delay": 300,
+        "passthru": false,
+        "sendOnDelay": false,
+        "sendOnBlur": false,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "icon": "cash",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "spinner": "default",
+        "x": 760,
+        "y": 1260,
+        "wires": [
+            [
+                "dd69b812bc6c6409"
+            ]
+        ]
+    },
+    {
+        "id": "dd69b812bc6c6409",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Actualizar presupuesto",
+        "func": "let presupuesto = Number(msg.payload);\n\nif (!Number.isFinite(presupuesto) || presupuesto < 1 || presupuesto > 10000) {\n    node.warn(\"Presupuesto inválido\");\n    return null;\n}\n\nmsg.topic = \"UPDATE compras SET presupuesto = ? WHERE id_carrito = ? AND estado = 'activa' ORDER BY id_compra DESC LIMIT 1\";\n\nmsg.payload = [presupuesto, 1];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1020,
+        "y": 1260,
+        "wires": [
+            [
+                "3ee0692cb0b7f698"
+            ]
+        ]
+    },
+    {
+        "id": "3ee0692cb0b7f698",
+        "type": "mysql",
+        "z": "b44b4873f9c65166",
+        "mydb": "350104c4357fa6ba",
+        "name": "Guardar presupuesto",
+        "x": 1280,
+        "y": 1260,
+        "wires": [
+            [
+                "4330d850ae955757"
+            ]
+        ]
+    },
+    {
+        "id": "4330d850ae955757",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Consultar presupuesto actualizado",
+        "func": "msg.topic = \"SELECT id_compra, presupuesto, total, presupuesto - total AS restante FROM compras WHERE id_carrito = ? AND estado = 'activa' ORDER BY id_compra DESC LIMIT 1\";\n\nmsg.payload = [1];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1560,
+        "y": 1260,
+        "wires": [
+            [
+                "92e4b989b5f410d3"
+            ]
+        ]
+    },
+    {
+        "id": "92e4b989b5f410d3",
+        "type": "mysql",
+        "z": "b44b4873f9c65166",
+        "mydb": "350104c4357fa6ba",
+        "name": "Obtener presupuesto actualizado",
+        "x": 1900,
+        "y": 1260,
+        "wires": [
+            [
+                "23475d82e4ce8625"
+            ]
+        ]
+    },
+    {
+        "id": "23475d82e4ce8625",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Recalcular presupuesto",
+        "func": "if (!Array.isArray(msg.payload) || msg.payload.length === 0) {\n    node.warn(\"No existe una compra activa\");\n    return null;\n}\n\nlet compra = msg.payload[0];\n\nlet presupuesto = Number(compra.presupuesto);\nlet total = Number(compra.total);\nlet restante = Number(compra.restante);\n\nlet porcentaje = Math.round((total / presupuesto) * 10000) / 100;\n\nlet led;\n\nif (porcentaje >= 100) {\n    led = \"RED\";\n} else if (porcentaje >= 80) {\n    led = \"YELLOW\";\n} else {\n    led = \"GREEN\";\n}\n\nmsg.payload = {\n    id_compra: compra.id_compra,\n    presupuesto: presupuesto,\n    total: total,\n    restante: restante,\n    porcentaje: porcentaje,\n    led: led\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 1020,
+        "wires": [
+            [
+                "584fc671245c343d",
+                "b848ef734816bd93"
+            ]
+        ]
+    },
+    {
+        "id": "6627c7f0e73b8554",
+        "type": "ui-button",
+        "z": "b44b4873f9c65166",
+        "group": "8fbc82edc8da3bc4",
+        "name": "Iniciar nueva compra",
+        "label": "Nueva compra",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "cart-plus",
+        "iconPosition": "left",
+        "payload": "NUEVA_COMPRA",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "#16834B",
+        "textColor": "#FFFFFF",
+        "iconColor": "#FFFFFF",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 800,
+        "y": 1340,
+        "wires": [
+            [
+                "107fc8874c486dbe"
+            ]
+        ]
+    },
+    {
+        "id": "107fc8874c486dbe",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Crear nueva compra",
+        "func": "if (msg.payload !== \"NUEVA_COMPRA\") {\n    return null;\n}\n\nmsg.topic = \"CALL iniciar_nueva_compra(?, ?)\";\nmsg.payload = [1, 50];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1060,
+        "y": 1340,
+        "wires": [
+            [
+                "ad100c7a6b88553d"
+            ]
+        ]
+    },
+    {
+        "id": "ad100c7a6b88553d",
+        "type": "mysql",
+        "z": "b44b4873f9c65166",
+        "mydb": "350104c4357fa6ba",
+        "name": "Guardar nueva compra",
+        "x": 1330,
+        "y": 1340,
+        "wires": [
+            [
+                "56b223b9e6a5b813"
+            ]
+        ]
+    },
+    {
+        "id": "56b223b9e6a5b813",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Preparar nueva compra",
+        "func": "let compra = msg.payload?.[0]?.[0];\n\nif (!compra) {\n    node.warn(\"No se pudo crear la nueva compra\");\n    return null;\n}\n\nmsg.payload = {\n    id_compra: compra.id_compra,\n    presupuesto: Number(compra.presupuesto),\n    total: 0,\n    restante: Number(compra.presupuesto),\n    porcentaje: 0,\n    producto: \"Sin productos\",\n    led: \"GREEN\"\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 1120,
+        "wires": [
+            [
+                "3e6ea1ead6eb9203",
+                "584fc671245c343d",
+                "3ccfe11700182998",
+                "b848ef734816bd93"
+            ]
+        ]
+    },
+    {
+        "id": "c8c62bb35714e218",
+        "type": "ui-template",
+        "z": "b44b4873f9c65166",
+        "group": "8fbc82edc8da3bc4",
+        "page": "",
+        "ui": "",
+        "name": "Editar productos del carrito",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div class=\"cestago-productos\">\n        <h3>Productos de mi carrito</h3>\n\n        <p v-if=\"!msg || !Array.isArray(msg.payload) || !msg.payload.length\">\n            No hay productos registrados\n        </p>\n\n        <div v-else>\n            <div class=\"producto\"\n                 v-for=\"p in msg.payload\"\n                 :key=\"p.id_producto + '-' + p.Precio\">\n\n                <strong>{{ p.Producto }}</strong>\n\n                <p>\n                    Precio unitario:\n                    S/ {{ Number(p.Precio).toFixed(2) }}\n                </p>\n\n                <div class=\"acciones\">\n\n                    <button @click=\"send({payload: {\n                        id_compra: p.id_compra,\n                        id_producto: p.id_producto,\n                        accion: 'DISMINUIR'\n                    }})\">−</button>\n\n                    <strong>{{ p.Cantidad }}</strong>\n\n                    <button @click=\"send({payload: {\n                        id_compra: p.id_compra,\n                        id_producto: p.id_producto,\n                        accion: 'AUMENTAR'\n                    }})\">+</button>\n\n                    <button class=\"eliminar\"\n                        @click=\"send({payload: {\n                            id_compra: p.id_compra,\n                            id_producto: p.id_producto,\n                            accion: 'ELIMINAR'\n                        }})\">\n                        Eliminar\n                    </button>\n\n                </div>\n\n                <p class=\"subtotal\">\n                    Subtotal:\n                    S/ {{ Number(p.Subtotal).toFixed(2) }}\n                </p>\n\n            </div>\n        </div>\n    </div>\n</template>\n\n<style>\n.cestago-productos {\n    padding: 10px;\n}\n\n.producto {\n    border: 1px solid #dce3e8;\n    border-radius: 12px;\n    padding: 15px;\n    margin: 12px 0;\n}\n\n.acciones {\n    display: flex;\n    align-items: center;\n    flex-wrap: wrap;\n    gap: 12px;\n}\n\n.acciones button {\n    background: #16834B;\n    color: white;\n    border: none;\n    border-radius: 8px;\n    padding: 10px 16px;\n    cursor: pointer;\n}\n\n.acciones .eliminar {\n    background: #dc2626;\n}\n\n.subtotal {\n    font-weight: bold;\n    margin-top: 12px;\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1640,
+        "y": 1100,
+        "wires": [
+            [
+                "7668d2a7b46332b9"
+            ]
+        ]
+    },
+    {
+        "id": "7668d2a7b46332b9",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Procesar edición de producto",
+        "func": "let datos = msg.payload;\n\nif (!datos || typeof datos !== \"object\") {\n    return null;\n}\n\nlet idCompra = Number(datos.id_compra);\nlet idProducto = Number(datos.id_producto);\nlet accion = datos.accion;\n\nif (!Number.isInteger(idCompra) || idCompra < 1 ||\n    !Number.isInteger(idProducto) || idProducto < 1) {\n    return null;\n}\n\nif (![\"AUMENTAR\", \"DISMINUIR\", \"ELIMINAR\"].includes(accion)) {\n    return null;\n}\n\nmsg.topic = \"CALL editar_producto_compra(?, ?, ?, ?)\";\n\nmsg.payload = [1, idCompra, idProducto, accion];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1960,
+        "y": 1100,
+        "wires": [
+            [
+                "9dd4e654945719f6"
+            ]
+        ]
+    },
+    {
+        "id": "9dd4e654945719f6",
+        "type": "mysql",
+        "z": "b44b4873f9c65166",
+        "mydb": "350104c4357fa6ba",
+        "name": "Guardar edición de producto",
+        "x": 2260,
+        "y": 1100,
+        "wires": [
+            [
+                "8eacf0d7a6b19bdd"
+            ]
+        ]
+    },
+    {
+        "id": "8eacf0d7a6b19bdd",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Actualizar resumen después de edición",
+        "func": "let compra = msg.payload?.[0]?.[0];\n\nif (!compra) {\n    node.warn(\"No se pudo editar el producto\");\n    return null;\n}\n\nlet presupuesto = Number(compra.presupuesto);\nlet total = Number(compra.total);\nlet restante = Number(compra.restante);\n\nlet porcentaje = (total / presupuesto) * 100;\n\nlet led;\n\nif (porcentaje >= 100) {\n    led = \"RED\";\n} else if (porcentaje >= 80) {\n    led = \"YELLOW\";\n} else {\n    led = \"GREEN\";\n}\n\nmsg.payload = {\n    id_compra: compra.id_compra,\n    presupuesto: presupuesto,\n    total: total,\n    restante: restante,\n    porcentaje: Math.round(porcentaje * 100) / 100,\n    producto: compra.producto,\n    led: led\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 920,
+        "wires": [
+            [
+                "3e6ea1ead6eb9203",
+                "584fc671245c343d",
+                "3ccfe11700182998",
+                "b848ef734816bd93"
+            ]
+        ]
+    },
+    {
+        "id": "b848ef734816bd93",
+        "type": "ui-template",
+        "z": "b44b4873f9c65166",
+        "group": "8fbc82edc8da3bc4",
+        "page": "",
+        "ui": "",
+        "name": "Resumen visual CestaGo",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div class=\"cg-resumen\">\n\n        <div class=\"cg-marca\">\n            <div class=\"cg-logo\">🛒</div>\n            <div>\n                <h1>CestaGo</h1>\n                <p>Tu compra, bajo control</p>\n            </div>\n        </div>\n\n        <div v-if=\"msg && msg.payload && msg.payload.presupuesto !== undefined\">\n\n            <div class=\"cg-tarjeta\">\n\n                <span>Presupuesto establecido</span>\n\n                <h1>S/ {{ Number(msg.payload.presupuesto).toFixed(2) }}</h1>\n\n                <div class=\"cg-montos\">\n                    <div>\n                        <span>Total de compra</span>\n                        <h2>S/ {{ Number(msg.payload.total).toFixed(2) }}</h2>\n                    </div>\n\n                    <div>\n                        <span>Saldo disponible</span>\n                        <h2 :style=\"{color: msg.payload.restante < 0 ? '#fca5a5' : '#86efac'}\">\n                            S/ {{ Number(msg.payload.restante).toFixed(2) }}\n                        </h2>\n                    </div>\n                </div>\n\n            </div>\n\n            <div class=\"cg-indicador\">\n\n                <div class=\"cg-fila\">\n                    <strong>Presupuesto utilizado</strong>\n                    <strong>{{ msg.payload.porcentaje }}%</strong>\n                </div>\n\n                <div class=\"cg-barra\">\n                    <div class=\"cg-progreso\"\n                        :style=\"{\n                            width: Math.min(100, Math.max(0, Number(msg.payload.porcentaje))) + '%',\n                            background: msg.payload.led === 'RED' ? '#dc2626' :\n                            msg.payload.led === 'YELLOW' ? '#eab308' : '#16834B'\n                        }\">\n                    </div>\n                </div>\n\n                <div class=\"cg-alerta\"\n                    :style=\"{\n                        color: msg.payload.led === 'RED' ? '#dc2626' :\n                        msg.payload.led === 'YELLOW' ? '#a16207' : '#16834B'\n                    }\">\n\n                    {{ msg.payload.led === 'RED'\n                        ? '🔴 Límite de presupuesto alcanzado'\n                        : msg.payload.led === 'YELLOW'\n                        ? '🟡 Estás cerca de tu límite'\n                        : '🟢 Estás dentro de tu presupuesto' }}\n\n                </div>\n\n            </div>\n\n        </div>\n\n        <p v-else>Esperando información de la compra...</p>\n\n    </div>\n</template>\n\n<style>\n.cg-resumen {\n    font-family: Arial, sans-serif;\n    padding: 12px;\n}\n\n.cg-marca {\n    display: flex;\n    align-items: center;\n    gap: 14px;\n    margin-bottom: 20px;\n    color: #101827;\n}\n\n.cg-logo {\n    background: #16834B;\n    border-radius: 14px;\n    padding: 14px;\n    font-size: 28px;\n}\n\n.cg-marca h1 {\n    font-size: 28px;\n    margin: 0;\n}\n\n.cg-marca p {\n    color: #64748b;\n    margin: 4px 0;\n}\n\n.cg-tarjeta {\n    background: linear-gradient(135deg, #101827, #20354a);\n    color: white;\n    border-radius: 20px;\n    padding: 24px;\n}\n\n.cg-tarjeta span {\n    color: #cbd5e1;\n    font-size: 14px;\n}\n\n.cg-tarjeta h1 {\n    font-size: 36px;\n    margin: 10px 0 20px;\n}\n\n.cg-montos {\n    display: grid;\n    grid-template-columns: repeat(2, minmax(0, 1fr));\n    gap: 16px;\n    border-top: 1px solid #475569;\n    padding-top: 18px;\n}\n\n.cg-montos h2 {\n    font-size: 23px;\n    margin-top: 8px;\n    overflow-wrap: anywhere;\n}\n\n.cg-indicador {\n    background: #ffffff;\n    color: #101827;\n    border: 1px solid #e2e8f0;\n    border-radius: 16px;\n    padding: 18px;\n    margin-top: 16px;\n}\n\n.cg-fila {\n    display: flex;\n    justify-content: space-between;\n    gap: 10px;\n}\n\n.cg-barra {\n    height: 14px;\n    background: #e2e8f0;\n    border-radius: 20px;\n    overflow: hidden;\n    margin: 16px 0;\n}\n\n.cg-progreso {\n    height: 100%;\n    border-radius: 20px;\n    transition: width 0.4s ease;\n}\n\n.cg-alerta {\n    font-size: 14px;\n    font-weight: bold;\n}\n\n@media (max-width: 480px) {\n    .cg-tarjeta {\n        padding: 18px;\n    }\n\n    .cg-tarjeta h1 {\n        font-size: 30px;\n    }\n\n    .cg-montos h2 {\n        font-size: 19px;\n    }\n}\n</style>",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1210,
+        "y": 740,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "79e33d4aee19723e",
+        "type": "ui-control",
+        "z": "b44b4873f9c65166",
+        "name": "Cargar compra automáticamente",
+        "ui": "0fa717702482c766",
+        "events": "connect",
+        "outputs": 1,
+        "inputMode": "payload",
+        "actions": [],
+        "x": 1120,
+        "y": 1440,
+        "wires": [
+            [
+                "30bcc95aab506a0a",
+                "90648055da51ca3a"
+            ]
+        ]
+    },
+    {
+        "id": "30bcc95aab506a0a",
+        "type": "debug",
+        "z": "b44b4873f9c65166",
+        "name": "Verificar conexión Dashboard",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1460,
+        "y": 1440,
+        "wires": []
+    },
+    {
+        "id": "90648055da51ca3a",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Consultar compra activa",
+        "func": "if (msg.payload !== \"connect\") {\n    return null;\n}\n\nmsg.topic = `\nSELECT c.id_compra,\n       c.presupuesto,\n       c.total,\n       c.presupuesto - c.total AS restante,\n       COALESCE((\n           SELECT p.nombre\n           FROM detalle_compras d\n           INNER JOIN productos p\n               ON d.id_producto = p.id_producto\n           WHERE d.id_compra = c.id_compra\n           ORDER BY d.id_detalle DESC\n           LIMIT 1\n       ), 'Sin productos') AS producto\nFROM compras c\nWHERE c.id_carrito = ?\nAND c.estado = 'activa'\nORDER BY c.id_compra DESC\nLIMIT 1\n`;\n\nmsg.payload = [1];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1150,
+        "y": 1520,
+        "wires": [
+            [
+                "1ea65320dd28962e"
+            ]
+        ]
+    },
+    {
+        "id": "1ea65320dd28962e",
+        "type": "mysql",
+        "z": "b44b4873f9c65166",
+        "mydb": "350104c4357fa6ba",
+        "name": "Obtener compra activa",
+        "x": 1480,
+        "y": 1520,
+        "wires": [
+            [
+                "c54b28976976ac7d"
+            ]
+        ]
+    },
+    {
+        "id": "c54b28976976ac7d",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Preparar carga automática",
+        "func": "if (!Array.isArray(msg.payload) || msg.payload.length === 0) {\n    node.warn(\"No existe una compra activa\");\n    return null;\n}\n\nlet compra = msg.payload[0];\n\nlet presupuesto = Number(compra.presupuesto);\nlet total = Number(compra.total);\n\nif (!Number.isFinite(presupuesto) || presupuesto <= 0) {\n    return null;\n}\n\nlet porcentaje = (total / presupuesto) * 100;\n\nlet led = \"GREEN\";\n\nif (porcentaje >= 100) {\n    led = \"RED\";\n} else if (porcentaje >= 80) {\n    led = \"YELLOW\";\n}\n\nmsg.payload = {\n    id_compra: compra.id_compra,\n    presupuesto: presupuesto,\n    total: total,\n    restante: Number(compra.restante),\n    porcentaje: Math.round(porcentaje * 100) / 100,\n    producto: compra.producto,\n    led: led\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 1280,
+        "wires": [
+            [
+                "3e6ea1ead6eb9203",
+                "b848ef734816bd93",
+                "3ccfe11700182998",
+                "883c51bad1202f0d"
+            ]
+        ]
+    },
+    {
+        "id": "883c51bad1202f0d",
+        "type": "function",
+        "z": "b44b4873f9c65166",
+        "name": "Sincronizar campo presupuesto",
+        "func": "msg.payload = Number(msg.payload.presupuesto);\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 750,
+        "y": 1500,
+        "wires": [
+            [
+                "366806fd4b4d4dbe"
+            ]
+        ]
+    }
+]
